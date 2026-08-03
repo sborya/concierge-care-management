@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Concierge Case Management | Case Studies</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="index.css">
+</head>
+<body>
+
+  <header id="site-header">
+    <div class="nav-container">
+      <a href="index.html" class="logo" id="site-logo">Concierge CM</a>
+      <nav>
+        <ul id="main-nav">
+          <!-- Dynamic Navigation Links -->
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section id="cases-page">
+      <div class="container visible">
+        <a href="index.html" class="back-btn">&larr; Back to Overview</a>
+        
+        <div class="section-header">
+          <h2 id="cases-title">Case Studies</h2>
+          <p id="cases-subtitle">Real examples showing how coordinated care prevents crises and saves costs.</p>
+        </div>
+        
+        <div class="cases-container" id="cases-content">
+          <!-- Dynamically Rendered -->
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="data.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const navList = document.getElementById("main-nav");
+      
+      // Build Navigation
+      websiteData.navigation.forEach(navItem => {
+        const li = document.createElement("li");
+        const a = document.createElement("a");
+        a.href = navItem.target;
+        a.textContent = navItem.label;
+        if (navItem.target === "cases.html") {
+          a.classList.add("active");
+        }
+        li.appendChild(a);
+        navList.appendChild(li);
+      });
+
+      // Build Case Cards
+      const casesData = websiteData.cases;
+      document.getElementById("cases-title").textContent = casesData.title;
+      document.getElementById("cases-subtitle").textContent = casesData.subtitle;
+
+      const container = document.getElementById("cases-content");
+      container.innerHTML = casesData.items.map(cs => `
+        <div class="case-card">
+          <h3>${cs.title}</h3>
+          <p class="profile"><strong>Profile:</strong> ${cs.profile}</p>
+          
+          <div class="case-group">
+            <h4>Identified Barriers</h4>
+            <ul>
+              ${cs.problems.map(prob => `<li>${prob}</li>`).join('')}
+            </ul>
+          </div>
+          
+          <div class="case-group">
+            <h4>Actions Taken</h4>
+            <ul>
+              ${cs.actions.map(act => `<li>${act}</li>`).join('')}
+            </ul>
+          </div>
+          
+          <div class="case-group">
+            <h4>Outcomes</h4>
+            <ul>
+              ${cs.results.map(res => `<li>${res}</li>`).join('')}
+            </ul>
+          </div>
+        </div>
+      `).join('');
+    });
+  </script>
+</body>
+</html>

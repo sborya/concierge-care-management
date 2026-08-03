@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Concierge Case Management | Programs</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="index.css">
+</head>
+<body>
+
+  <header id="site-header">
+    <div class="nav-container">
+      <a href="index.html" class="logo" id="site-logo">Concierge CM</a>
+      <nav>
+        <ul id="main-nav">
+          <!-- Dynamic Navigation Links -->
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section id="programs-page">
+      <div class="container visible">
+        <a href="index.html" class="back-btn">&larr; Back to Overview</a>
+        
+        <div class="section-header">
+          <h2 id="programs-title">Our Programs</h2>
+          <p id="programs-subtitle">Tailored, structured intervention models for transition safety and condition management.</p>
+        </div>
+        
+        <div class="programs-container" id="programs-content">
+          <!-- Rendered dynamically -->
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="data.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const navList = document.getElementById("main-nav");
+      
+      // Build Navigation
+      websiteData.navigation.forEach(navItem => {
+        const li = document.createElement("li");
+        const a = document.createElement("a");
+        a.href = navItem.target;
+        a.textContent = navItem.label;
+        if (navItem.target === "programs.html") {
+          a.classList.add("active");
+        }
+        li.appendChild(a);
+        navList.appendChild(li);
+      });
+
+      // Build Programs Tabs
+      const progData = websiteData.programs;
+      document.getElementById("programs-title").textContent = progData.title;
+      document.getElementById("programs-subtitle").textContent = progData.subtitle;
+
+      const container = document.getElementById("programs-content");
+      container.innerHTML = `
+        <div class="tabs-nav">
+          ${progData.tabs.map((tab, index) => `
+            <button class="tab-btn ${index === 0 ? 'active' : ''}" data-tab="tab-${index}">
+              ${tab.tabName}
+            </button>
+          `).join('')}
+        </div>
+        <div class="tabs-content-area">
+          ${progData.tabs.map((tab, index) => `
+            <div class="tab-content ${index === 0 ? 'active' : ''}" id="tab-${index}">
+              <ul>
+                ${tab.details.map(d => `<li>${d}</li>`).join('')}
+              </ul>
+            </div>
+          `).join('')}
+        </div>
+      `;
+
+      // Tabs click interaction
+      document.addEventListener("click", (e) => {
+        if (e.target.classList.contains("tab-btn")) {
+          const tabId = e.target.getAttribute("data-tab");
+          container.querySelectorAll(".tab-btn").forEach(btn => btn.classList.remove("active"));
+          container.querySelectorAll(".tab-content").forEach(tc => tc.classList.remove("active"));
+          
+          e.target.classList.add("active");
+          document.getElementById(tabId).classList.add("active");
+        }
+      });
+    });
+  </script>
+</body>
+</html>
